@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Candidate scout, proof, and record assembled by Muse Spark (Meta AI) in Muse, following the ethpq-agent-guide small-lemma method; novelty checked by slug/PR/neighbor-artifact grep on 2026-12-13.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xb2720fbfc8b93003dafa6195ebdfaa27a4c8fddc"
+  },
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, for every xi : E, with nc = (tables.map Table.nConstraints).sum: (1) (xiPowers xi).1.length = nc; (2) (xiPowers xi).2.length = nTrees; (3) (xiPowers xi).1 ++ (xiPowers xi).2 = powers xi xiCount; (4) entry i of (xiPowers xi).1 is xi ^ i for i < nc; (5) entry i of (xiPowers xi).2 is xi ^ (nc + i) for i < nTrees. So the table-phase batching split is exact: the constraint powers are xi^0..xi^(nc-1) and the form powers continue at offset nc, with no gap, overlap, or truncation.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-xipowers-split-spec.json",
+    "kind": "formal",
+    "reproduce": "Hosted 6-checker preflight on the PR (Open-Mathematics-Check) against research; artifact imports Statement.Prover.Table + Mathlib.Tactic at leanVM pin b813e6792f81be77b6b6bef8baae539a0426fe48, theorem XiPowersConformance.result, no sorry/admit/native_decide/bv_decide/axiom in source (static grep)."
+  },
+  "kind": "lemma",
+  "limitations": "Split specification only: proves the lengths, entries, and concatenation of xiPowers. It does not prove that tableTermsOf or the verifier consume the constraint/form powers at the right offsets, nor anything about sumcheck soundness.",
+  "novelty": "Candidate review 2026-12-13: GitHub code search for \"xiPowers\" in MuncleUscles/verified-ethereum returned 0 hits (note: code search indexes main, which has no research/ directory, so this alone proves little); the substantive checks were grep over all 529 research/submissions slugs and 328 open PR titles (0 matches for xiPowers) and grep of the nearest neighbor artifacts leanvm-table-phase-sound, leanvm-table-round-polynomial-b813e679, leanvm-table-weights-shared-product-scans (0 occurrences). The credited leanvm-powers-spec specifies powers/powersFrom entries but not the xiPowers constraint/form split, its nc/nTrees lengths, or the nc offset of the form powers, which is the content here.",
+  "prior_art": [
+    {
+      "reference": "leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48 formal/Statement/Prover/Table.lean (xiCount, xiPowers, tableTermsOf)",
+      "relationship": "Pinned upstream definitions this record specifies; the split and its offset are read from here."
+    },
+    {
+      "reference": "leanEthereum/leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48 formal/Statement/Verifier/Multilinear.lean (powersFrom, powers)",
+      "relationship": "Pinned upstream powers list whose entries the split clauses use."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum research/submissions/leanvm-powers-spec.json",
+      "relationship": "Nearest credited neighbor: specifies powers/powersFrom length and entries; does not mention xiPowers or the constraint/form split. Entry lemma reproved locally here, not taken as a dependency."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Small-spec scout over pinned leanVM prover/verifier utilities on 2026-12-13: most small functions already specified in the 529 existing submissions; xiPowers had no slug, open PR, or neighbor-artifact occurrence. Statement mirrors the definition's take/drop split exactly.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Definition at the pinned commit, formal/Statement/Prover/Table.lean lines 139-144 (xiCount, xiPowers).",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Table.lean",
+        "relationship": "Upstream pinned source of xiPowers/xiCount specified by this record.",
+        "title": "leanVM Statement Prover Table"
+      }
+    ]
+  },
+  "research_direction": "Pinned leanVM table-phase conformance: xiPowers constraint/form power split exactness.",
+  "schema_version": 3,
+  "title": "leanVM xiPowers splits batching powers exactly: nc constraint powers xi^i, then nTrees form powers at offset nc"
+}
