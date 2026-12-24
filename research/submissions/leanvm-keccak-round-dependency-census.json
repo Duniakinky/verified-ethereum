@@ -1,0 +1,62 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Scout, collision audits over verified-ethereum neighbours (bodies read, fresh audits 2026-12-15 and 2026-12-24 through PR #4991), proof and record assembled by Muse Spark (Meta AI) in Muse on 2026-12-15. Two earlier session-6 candidates were killed by the audits (exact duplicates of open PRs #1952 and #2674) before this candidate was formalised.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xb2720fbfc8b93003dafa6195ebdfaa27a4c8fddc"
+  },
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48 (Statement.Keccak: Keccak.linear is theta then rho/pi, Keccak.round is linear then chi then iota with the round constant XORed into lane 0), theorem KeccakRoundCensus.keccak_round_census: for every output bit (o,z) of one pinned round (o<25, z<64), the explicit roundSupport list has length exactly 33 and is Nodup; the round bit equals L0 xor L2 xor (L1 and L2) xor iotaBit, where Lk is the linear bit at chi lane o+k and iotaBit is the round-constant bit, nonzero only on lane 0 (the zero state maps to exactly iotaBit); the ANF has exactly 121 quadratic monomials (S1 x S2) and exactly 22 linear monomials (S0 ++ S2, Nodup); and for every input bit p, p is essential for output bit (o,z) (flipping p can change it, in the flip-state sense of the artifact) iff p lies in roundSupport o z, while each input bit is essential in each chi role for exactly 11 output bits, 33 in total. The three chi-neighbour linear supports are explicit 11-bit lists and pairwise disjoint, which is what makes the count exactly 33 rather than at most 33, and the dependency graph of one round is 33-regular on both sides.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-keccak-round-dependency-census.json",
+    "kind": "formal",
+    "reproduce": "Compiled locally 2026-12-15 with Lean 4.36.0 against Statement.Keccak built from leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48 formal/Statement sources (lake --no-cache env lean on imports Statement.Keccak + Mathlib.Tactic.Ring + artifact source): exit 0, no warnings, #print axioms keccak_round_census = [propext, Classical.choice, Quot.sound]. Hosted 6-checker preflight on the PR remains the gate; no sorry/admit/native_decide/bv_decide/axiom in source."
+  },
+  "kind": "lemma",
+  "limitations": "One round only: this is the exact dependency census and ANF of a single pinned Keccak.round, not a multi-round diffusion, integral, or algebraic-attack bound, and it proves nothing by itself about the GKR layer above it. Degree exactly 2 for the chi row is prior art (#2755) and is not claimed as novelty here; the new content is the full-round census: explicit disjoint 11-bit supports, essentiality iff, two-sided 33-regularity (11 per chi role), and the exact 121 quadratic + 22 linear ANF monomial counts with the iota constant confined to lane 0. Lane formulas for theta/rho/pi/chi/iota are prior art (#851 and the merged linear-interface records); this record counts and binds what those formulas imply at bit level, which none of them state.",
+  "novelty": "Checked 2026-12-15 with fresh neighbour-body audits against MuncleUscles/verified-ethereum (open, merged and closed): searches for ANF, algebraic normal form, 33-regular, essential variable, Keccak depends, Keccak quadratic, dependency, diffusion, monomial and algebraic degree return no Keccak round dependency census; the only algebraic-degree hit is #2755 (chi row). Nearest neighbours #2755 (open, chi-row DDT and degree exactly two) and #851 (merged, exact lane formulas) were read in full; exact-bundle PRs #1814/#1923/#2132/#1900 were audited at artifact level with 0 hits for dependency support/ANF/essentiality. None states the 11-bit linear supports, their pairwise disjointness, essentiality iff, two-sided 33-regularity, or the 121+22 ANF monomial census of one full round.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #2755 (open)",
+      "relationship": "Keccak chi-row DDT exact and algebraic degree of the chi row exactly two. Degree 2 is therefore not claimed here; #2755 states no round-bit support, no 11/33 count, no essentiality, no column regularity and no ANF monomial census. This record is the full-round census built on the linear layer feeding chi."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #851 (merged)",
+      "relationship": "Exact lane formulas for theta/rho/pi (linear at keccakPi i) and chi/iota lane-wise. The foundation this census counts from, but it states no bit support, disjointness, essentiality, regularity or ANF count. This record proves those bit-level consequences explicitly."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum leanvm-keccak-linear-interface-exact (merged)",
+      "relationship": "Transpose closed form, keccakAlong laws and linearity of the linear layer. Support structure is implicit in the transpose formula but never counted as an 11/33 census, and there is no chi or ANF content."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #1900 (open, exact bundle)",
+      "relationship": "Includes along_chi_distinct (chi-neighbour positions pairwise distinct at GKR position level) and transpose_depends_first. Neither is input-bit support disjointness or a round dependency census."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum PR #4223 (closed, rejected merit/novelty)",
+      "relationship": "Second derivative of one round as bilinear Q of chi neighbours, round degree at most 2. Quadratic form/degree is not claimed as novelty here; #4223 states no ANF monomial census, no essentiality, no support 11/33, no disjointness and no column regularity."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Scout 2026-12-15 outside the crowded keccakInstanceWeights/RMFE and query-preserve territories (both killed as exact duplicates of open PRs #2674/#1952); symbolic enumeration of the pinned round formulas gave |S_lin|=11, |S_round|=33 and every dependency column 33, then formalised and compiled locally with clean axioms. Fresh neighbour-body audit 2026-12-15 ~17:49-17:54 WIB; re-audit required immediately before opening the PR.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Definitions at the pinned commit: Keccak.linear, Keccak.round, keccakPi, keccakRho, KeccakState.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Keccak.lean",
+        "relationship": "Upstream pinned source of the Keccak round specified by this record.",
+        "title": "leanVM Statement Keccak"
+      }
+    ]
+  },
+  "research_direction": "Pinned Keccak round bit-dependency census, ANF monomial counts and two-sided regularity for GKR locality",
+  "schema_version": 3,
+  "title": "Keccak round dependency census: 33 essential inputs, ANF 121+22 monomials"
+}
